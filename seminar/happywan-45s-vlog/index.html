@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Runway HappyWan 45秒一発Vlog生成テンプレート（3衣装切替・セリフなし）</title>
+<style>
+  :root {
+    --bg: #0f1218;
+    --card: #171c26;
+    --card-2: #1c2330;
+    --border: #2a3242;
+    --text: #eef2f7;
+    --muted: #9aa6b8;
+    --accent: #4f9cf9;
+    --accent-hover: #3b82f6;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --purple: #c084fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 26px 18px 110px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(79, 156, 249, 0.16);
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 8px; font-size: 21px; line-height: 1.35; }
+  .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+  h2 {
+    font-size: 16.5px;
+    margin: 30px 0 12px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .title { font-size: 14.5px; font-weight: 800; margin: 0; }
+  .pill {
+    font-size: 11.2px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .pill-ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+  .pill-warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
+  .pill-purple { background: rgba(192, 132, 252, 0.16); color: var(--purple); }
+  .pill-blue { background: rgba(79, 156, 249, 0.16); color: var(--accent); }
+  .svg-frame {
+    width: 100%;
+    height: 210px;
+    background: #0b0e13;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .svg-frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .meta-note {
+    font-size: 12.4px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .spec-bar {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #d6dfec;
+    margin-bottom: 14px;
+  }
+  .info-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .info-box strong { display: block; margin-bottom: 4px; }
+  .prompt-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .prompt-box {
+    background: #0b0e13;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.8px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #dce5f2;
+    margin: 0;
+  }
+  .end-bar {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #121722;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn-sub {
+    background: #252e3f;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .copied { color: var(--ok); font-size: 12px; font-weight: 700; display: none; }
+  code {
+    background: #121722;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.8px;
+  }
+  th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #1d2433; color: var(--muted); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .phase-row td {
+    background: #1a2130;
+    font-weight: 700;
+    color: #dbeafe;
+  }
+  .checklist {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.2px;
+  }
+  .checklist li { margin-bottom: 6px; }
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">セミナー配布用テンプレート ｜ Runway HappyWan 45秒一発Vlog生成</div>
+    <h1>45秒一発Vlog生成パック（3衣装切替・セリフなし構成テンプレート）</h1>
+    <p class="sub">推奨設定：Runway <strong>HappyWan</strong> ／ <strong>45秒</strong> ／ 縦9:16 ／ 音声ON（環境音のみ・セリフ＆BGMなし）／ ご自身のリファレンス画像4枚（<code>@Image 1</code>〜<code>@Image 4</code>）</p>
+  </header>
+
+  <h2>1. 45秒一発生成の設計ポイント（単体10秒素材との違い）</h2>
+  <div class="card">
+    <div class="grid-2">
+      <div class="info-box">
+        <strong style="color:var(--accent);">1本でストーリーを成立させる「3空間・3衣装・3ギア緩急」</strong>
+        単体カットをつなぐのではなく、<strong>14カット・3つの空間フェーズ・3着の衣装切替</strong>をタイムスタンプで指定し、「現在の日常 → 過去の停滞（Before） → 転換と具体行動（3拍子） → 解放と核心の長回し（After）」を1回で生成します。
+      </div>
+      <div class="info-box">
+        <strong style="color:var(--ok);">AIっぽさ・演技っぽさを防ぐ制約</strong>
+        頭を抱える・バンザイ等の説明的な演技は入れず、光の明暗・姿勢・視線でBefore／Afterを表現します。隣接カットは必ずサイズ・視線・姿勢の2軸以上を変え、カメラ目線や画面内テキストを禁止しています。
+      </div>
+    </div>
+  </div>
+
+  <h2>2. ご自身で用意するリファレンス画像4枚（構成イメージ）</h2>
+  <div class="spec-bar">
+    Runwayへの添付順は必ず <strong>@Image 1 → @Image 2 → @Image 3 → @Image 4</strong> の順番にしてください。下の構成図を参考に、ご自身のキャラクター画像・衣装画像4枚を用意して当てはめます。
+  </div>
+  <div class="grid-4">
+    <!-- @Image 1 -->
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-head">
+        <p class="title">@Image 1（全カット共通）</p>
+        <span class="pill pill-ok">顔立ち固定</span>
+      </div>
+      <div class="svg-frame" aria-label="顔五面図の構成イメージ">
+        <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="200" fill="#0d1119"/>
+          <text x="130" y="24" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">顔リファレンス（多角度・五面図推奨）</text>
+          <!-- Top row: 3 faces -->
+          <g transform="translate(22,38)">
+            <rect width="64" height="62" rx="8" fill="#161d2b" stroke="#2d394f"/>
+            <circle cx="32" cy="28" r="14" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+            <circle cx="27" cy="26" r="1.5" fill="#94a3b8"/>
+            <circle cx="37" cy="26" r="1.5" fill="#94a3b8"/>
+            <path d="M27 33 Q32 36 37 33" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+            <text x="32" y="54" fill="#9aa6b8" font-size="9.5" text-anchor="middle">正面</text>
+          </g>
+          <g transform="translate(98,38)">
+            <rect width="64" height="62" rx="8" fill="#161d2b" stroke="#2d394f"/>
+            <circle cx="32" cy="28" r="14" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+            <circle cx="35" cy="26" r="1.5" fill="#94a3b8"/>
+            <path d="M32 33 Q36 35 39 33" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+            <text x="32" y="54" fill="#9aa6b8" font-size="9.5" text-anchor="middle">斜め右</text>
+          </g>
+          <g transform="translate(174,38)">
+            <rect width="64" height="62" rx="8" fill="#161d2b" stroke="#2d394f"/>
+            <circle cx="32" cy="28" r="14" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+            <circle cx="29" cy="26" r="1.5" fill="#94a3b8"/>
+            <path d="M25 33 Q28 35 32 33" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+            <text x="32" y="54" fill="#9aa6b8" font-size="9.5" text-anchor="middle">斜め左</text>
+          </g>
+          <!-- Bottom row: 2 profiles -->
+          <g transform="translate(58,110)">
+            <rect width="66" height="62" rx="8" fill="#161d2b" stroke="#2d394f"/>
+            <circle cx="33" cy="28" r="13" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+            <path d="M46 27 L49 30 L45 33" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+            <text x="33" y="54" fill="#9aa6b8" font-size="9.5" text-anchor="middle">横顔（右）</text>
+          </g>
+          <g transform="translate(136,110)">
+            <rect width="66" height="62" rx="8" fill="#161d2b" stroke="#2d394f"/>
+            <circle cx="33" cy="28" r="13" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+            <path d="M20 27 L17 30 L21 33" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+            <text x="33" y="54" fill="#9aa6b8" font-size="9.5" text-anchor="middle">横顔（左）</text>
+          </g>
+          <text x="130" y="189" fill="#64748b" font-size="9.5" text-anchor="middle">無地背景・自然光・表情ニュートラル</text>
+        </svg>
+      </div>
+      <p class="meta-note">全45秒を通して人物の顔立ちを一貫させる基準。正面＋斜め＋横顔を1枚にまとめると精度が上がります。</p>
+    </div>
+
+    <!-- @Image 2 -->
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-head">
+        <p class="title">@Image 2（衣装A・過去）</p>
+        <span class="pill pill-blue">Before用</span>
+      </div>
+      <div class="svg-frame" aria-label="衣装A 暗めの部屋着の全身図イメージ">
+        <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="200" fill="#0d1119"/>
+          <text x="130" y="24" fill="#4f9cf9" font-size="11" font-weight="700" text-anchor="middle">無地背景・全身図（暗めの部屋着）</text>
+          <rect x="78" y="34" width="104" height="142" rx="10" fill="#151b28" stroke="#2b3850" stroke-dasharray="4 3"/>
+          <!-- Silhouette -->
+          <circle cx="130" cy="58" r="12" fill="#233047" stroke="#60a5fa" stroke-width="1.5"/>
+          <path d="M110 75 Q130 70 150 75 L156 122 L144 122 L142 164 L132 164 L130 128 L128 164 L118 164 L116 122 L104 122 Z" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.5"/>
+          <line x1="130" y1="74" x2="130" y2="118" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <text x="130" y="191" fill="#9aa6b8" font-size="9.5" text-anchor="middle">例：ネイビー／グレー系の長袖部屋着上下</text>
+        </svg>
+      </div>
+      <p class="meta-note">00:05.5〜00:15.5（過去・薄暗い室内）で着用。落ち着いた寒色系の室内着にするとBefore感が出ます。</p>
+    </div>
+
+    <!-- @Image 3 -->
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-head">
+        <p class="title">@Image 3（衣装B・転換）</p>
+        <span class="pill pill-warn">自宅作業用</span>
+      </div>
+      <div class="svg-frame" aria-label="衣装B 明るい室内着の全身図イメージ">
+        <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="200" fill="#0d1119"/>
+          <text x="130" y="24" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">無地背景・全身図（明るい室内着）</text>
+          <rect x="78" y="34" width="104" height="142" rx="10" fill="#181d27" stroke="#473c22" stroke-dasharray="4 3"/>
+          <!-- Silhouette -->
+          <circle cx="130" cy="58" r="12" fill="#2d2922" stroke="#fbbf24" stroke-width="1.5"/>
+          <path d="M108 75 Q130 71 152 75 L158 124 L145 124 L143 164 L132 164 L130 128 L128 164 L117 164 L115 124 L102 124 Z" fill="#423925" stroke="#fcd34d" stroke-width="1.5"/>
+          <path d="M122 75 L130 96 L138 75" fill="none" stroke="#fef08a" stroke-width="1.4"/>
+          <text x="130" y="191" fill="#9aa6b8" font-size="9.5" text-anchor="middle">例：アイボリー／生成りカーディガン室内着</text>
+        </svg>
+      </div>
+      <p class="meta-note">00:15.5〜00:26.5（明るい朝の自宅デスク＆3拍子）で着用。暖色・明るい色味で変化を視覚化します。</p>
+    </div>
+
+    <!-- @Image 4 -->
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-head">
+        <p class="title">@Image 4（衣装C・現在）</p>
+        <span class="pill pill-purple">外出・カフェ用</span>
+      </div>
+      <div class="svg-frame" aria-label="衣装C 外出着の全身図イメージ">
+        <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="200" fill="#0d1119"/>
+          <text x="130" y="24" fill="#c084fc" font-size="11" font-weight="700" text-anchor="middle">無地背景・全身図（外出着）</text>
+          <rect x="78" y="34" width="104" height="142" rx="10" fill="#181928" stroke="#3e2d54" stroke-dasharray="4 3"/>
+          <!-- Silhouette -->
+          <circle cx="130" cy="58" r="12" fill="#2c243d" stroke="#c084fc" stroke-width="1.5"/>
+          <path d="M111 75 Q130 72 149 75 L154 114 L145 114 L143 164 L132 164 L130 124 L128 164 L117 164 L115 114 L106 114 Z" fill="#35284c" stroke="#d8b4fe" stroke-width="1.5"/>
+          <line x1="115" y1="114" x2="145" y2="114" stroke="#e9d5ff" stroke-width="1.3"/>
+          <text x="130" y="191" fill="#9aa6b8" font-size="9.5" text-anchor="middle">例：きれいめニット＋スラックス外出着</text>
+        </svg>
+      </div>
+      <p class="meta-note">00:00〜00:05.5（冒頭の現在）と00:26.5〜00:45（解放・核心・締め）で着用。外でも映える色味がおすすめです。</p>
+    </div>
+  </div>
+
+  <h2>3. 45秒カット割り構成表（14カット／3ギア緩急設計）</h2>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>時間（秒）</th>
+            <th>衣装</th>
+            <th>サイズ・構図の変化</th>
+            <th>映像内容（非言語）</th>
+            <th>ストーリー上の役割（後載せ台本目安）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="phase-row">
+            <td colspan="5">Phase 0｜現在の日常チラ見せ（00:00〜00:05.5）— 暖かい午後のカフェ</td>
+          </tr>
+          <tr>
+            <td>00:00–00:02.5<br>(2.5s)</td>
+            <td><code>@Image 4</code></td>
+            <td>ミディアム／手元・テーブル視線</td>
+            <td>明るいカフェの木製テーブル。銀色PCと無地グラスの前で普段通りの姿勢。</td>
+            <td>導入フック（現在の日常を先に提示）</td>
+          </tr>
+          <tr>
+            <td>00:02.5–00:05.5<br>(3.0s)</td>
+            <td><code>@Image 4</code></td>
+            <td>ワイド／窓の外へ視線移動</td>
+            <td>少し引いた構図。窓からの午後の光の中、軽く姿勢を変えて外を見る。</td>
+            <td>現在の状態・結果のひとこと提示</td>
+          </tr>
+
+          <tr class="phase-row">
+            <td colspan="5">Phase 1｜過去の停滞・Before（00:05.5〜00:15.5）— 薄暗い閉じた室内</td>
+          </tr>
+          <tr>
+            <td>00:05.5–00:09.0<br>(3.5s)</td>
+            <td><code>@Image 2</code></td>
+            <td>ワイド／伏し目・重めの姿勢</td>
+            <td>カーテンを閉めた曇天色の部屋。ソファ端に座り静かに下を見る（頭抱えNG）。</td>
+            <td>過去の憧れと現実のギャップ</td>
+          </tr>
+          <tr>
+            <td>00:09.0–00:12.5<br>(3.5s)</td>
+            <td><code>@Image 2</code></td>
+            <td>ミディアムクローズ／横顔</td>
+            <td>薄暗いテーブルで無地マグカップを両手で持ち、落ち着いた伏し目。</td>
+            <td>自分には無理だと思っていた思い込み</td>
+          </tr>
+          <tr>
+            <td>00:12.5–00:15.5<br>(3.0s)</td>
+            <td><code>@Image 2</code></td>
+            <td>ミディアム／立位・半身</td>
+            <td>閉じたカーテンの横に立ち、袖を軽く整える静かな日常動作。</td>
+            <td>諦めていた時期の余韻</td>
+          </tr>
+
+          <tr class="phase-row">
+            <td colspan="5">Phase 2｜転換＆具体行動3拍子・Gear 1（00:15.5〜00:26.5）— 明るい朝の自宅デスク</td>
+          </tr>
+          <tr>
+            <td>00:15.5–00:18.5<br>(3.0s)</td>
+            <td><code>@Image 3</code></td>
+            <td>ミディアムワイド／正面斜め</td>
+            <td>白レース越しに朝の光が入る部屋。木製デスクでPCを開き作業を始める。</td>
+            <td>転換点（状況が変わったきっかけ）</td>
+          </tr>
+          <tr>
+            <td>00:18.5–00:21.0<br>(2.5s)</td>
+            <td><code>@Image 3</code></td>
+            <td>ミディアム／動作切替（飲む）</td>
+            <td>作業の合間にマットな陶器マグカップで一口飲み、肩の力を抜く。</td>
+            <td>新しいやり方・視点の切り替え</td>
+          </tr>
+          <tr>
+            <td>00:21.0–00:22.8<br>(1.8s)</td>
+            <td><code>@Image 3</code></td>
+            <td>手元アップ（Gear 1・1拍目）</td>
+            <td>PCキーボードを打つ手元の寄り（画面文字は映さない）。</td>
+            <td>具体的な行動①（テンポアップ）</td>
+          </tr>
+          <tr>
+            <td>00:22.8–00:24.6<br>(1.8s)</td>
+            <td><code>@Image 3</code></td>
+            <td>ミディアム横顔（Gear 1・2拍目）</td>
+            <td>PC横の無地ノートにペンでさっとメモを書く自然な横顔。</td>
+            <td>具体的な行動②（テンポアップ）</td>
+          </tr>
+          <tr>
+            <td>00:24.6–00:26.5<br>(1.9s)</td>
+            <td><code>@Image 3</code></td>
+            <td>ワイド引き（Gear 1・3拍目）</td>
+            <td>明るいデスク全体。背もたれに軽く預け、一区切りついた自然な余白。</td>
+            <td>具体的な行動③（一区切り）</td>
+          </tr>
+
+          <tr class="phase-row">
+            <td colspan="5">Phase 3｜解放・核心長回し（Gear 2）・締め（Gear 3）（00:26.5〜00:45.0）— 晴れた屋外＆カフェ</td>
+          </tr>
+          <tr>
+            <td>00:26.5–00:30.5<br>(4.0s)</td>
+            <td><code>@Image 4</code></td>
+            <td>ワイド／屋外・前方へ歩く</td>
+            <td>木漏れ日の並木道を前方へ軽やかに歩く（逆歩防止で正面寄り進行）。</td>
+            <td>変化の実感・手応え</td>
+          </tr>
+          <tr>
+            <td>00:30.5–00:36.5<br>(6.0s)</td>
+            <td><code>@Image 4</code></td>
+            <td>ミディアム長回し（Gear 2・6秒）</td>
+            <td>光が入るカフェ窓際席。外を眺め、グラスの横に手を戻す落ち着いた6秒。</td>
+            <td>核心の気づき（1番伝えたいメッセージ）</td>
+          </tr>
+          <tr>
+            <td>00:36.5–00:40.5<br>(4.0s)</td>
+            <td><code>@Image 4</code></td>
+            <td>ワイド／屋外・午後の散歩（Gear 3）</td>
+            <td>夕方の柔らかな光が差す住宅街の歩道をゆったり歩く。</td>
+            <td>視聴者への共感・橋渡し</td>
+          </tr>
+          <tr>
+            <td>00:40.5–00:45.0<br>(4.5s)</td>
+            <td><code>@Image 4</code></td>
+            <td>ミディアム／視線外し自然な微笑</td>
+            <td>光が差す街角で軽く立ち止まり、カメラを見ずに控えめで自然な笑顔。</td>
+            <td>エンディング・次のアクション案内</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>4. Runway HappyWan 45秒用プロンプト（英語コピペ＋日本語訳）</h2>
+  <div class="card">
+    <div class="spec-bar">
+      <strong>設定：</strong>Runway <strong>HappyWan</strong> ／ <strong>45秒</strong> ／ 縦9:16 ／ 音声ON（環境音のみ）<br>
+      <strong>カスタマイズ方法：</strong>冒頭の <code>@Image 2 (...)</code>・<code>@Image 3 (...)</code>・<code>@Image 4 (...)</code> のカッコ内を、ご自身が用意する衣装の説明に書き換えてお使いください。
+    </div>
+    <div class="prompt-header">
+      <strong style="font-size:13.5px;">英語プロンプト（Runway HappyWan用・そのままコピペ）</strong>
+      <div class="btn-row">
+        <span id="p45-top" class="copied">コピーしました</span>
+        <button class="btn" onclick="copyText('prompt-en','p45-top')">英語をコピー</button>
+      </div>
+    </div>
+    <pre id="prompt-en" class="prompt-box">[STYLE LOCK]
+A 45-second vertical 9:16 Japanese everyday lifestyle vlog montage composed of 14 distinct hard-cut shots—no fades, no dissolves, no whip pans, no on-screen text or subtitles.
+Subject lock: Use @Image 1 strictly for the Japanese woman's facial identity across every single shot, keeping her face consistent and recognizable throughout all 45 seconds. Switch her outfit cleanly by phase using @Image 2 (navy piped long-sleeve loungewear), @Image 3 (cream loose V-neck knit cardigan indoor wear), and @Image 4 (blue-gray knit top with lace-hem slacks).
+Visual &amp; camera lock: Realistic iPhone 30 fps footage with natural available light, subtle real-world grain, natural skin texture, and no beauty filter. Within every cut, the camera is completely motionless on a fixed mount; movement occurs only within the scene. Unposed, natural real-time pacing—she never looks into the camera and never does exaggerated acting.
+Audio: No dialogue, no narration, no background music; natural diegetic ambient sound only matching each setting (soft cafe room tone, quiet indoor ambience, light keyboard taps, gentle outdoor breeze and footsteps).
+
+[00:00–00:02.5] Hard cut. Medium shot in a warm, sunlit Japanese neighborhood cafe. Wearing @Image 4, she sits alone at a small wooden table with a closed silver laptop and a plain glass cup, glancing casually down at the tabletop in ordinary real-time pacing.
+[00:02.5–00:05.5] Hard cut. Wide shot from slightly further back in the same bright cafe. Wearing @Image 4, soft afternoon daylight fills the window beside her as she shifts her posture lightly and glances toward the window, unposed.
+
+[00:05.5–00:09.0] Hard cut. Wide shot in a dim, overcast Japanese apartment room with closed pale curtains and cool muted light. Wearing @Image 2, she sits alone on the edge of a low sofa with slightly heavier, tired everyday posture, looking quietly toward the floor without melodrama.
+[00:09.0–00:12.5] Hard cut. Medium close-up side profile at a small table in the same dim apartment. Wearing @Image 2, she holds a plain ceramic mug with both hands, gaze lowered calmly in ordinary stillness.
+[00:12.5–00:15.5] Hard cut. Medium shot standing near the closed curtains in the dim room. Wearing @Image 2, turned slightly at a three-quarter angle, she gently adjusts her sleeve in a quiet, everyday moment.
+
+[00:15.5–00:18.5] Hard cut. Medium-wide shot in a bright morning Japanese apartment with sheer white lace curtains and warm natural daylight. Wearing @Image 3, she sits at a clean light-wood desk and opens a plain silver laptop, settling into her morning routine.
+[00:18.5–00:21.0] Hard cut. Medium shot at the same bright morning desk. Wearing @Image 3, she pauses naturally from the laptop to take a sip from a plain matte ceramic mug, relaxed and looking slightly off-camera.
+[00:21.0–00:22.8] Hard cut. Close-up angled slightly from the side of her hands typing smoothly on the silver laptop keyboard on the wooden desk, with no readable text on screen. Wearing @Image 3 sleeves visible.
+[00:22.8–00:24.6] Hard cut. Medium side-profile shot at the bright desk. Wearing @Image 3, she writes a quick line with a simple pen on a plain blank notebook beside the laptop, focused and unposed.
+[00:24.6–00:26.5] Hard cut. Wide shot of the bright morning home workspace. Wearing @Image 3, she leans back slightly in her chair with a natural, ordinary sense of ease.
+
+[00:26.5–00:30.5] Hard cut. Wide outdoor shot on a sunlit, quiet Japanese tree-lined neighborhood street. Wearing @Image 4, she walks naturally forward along the sidewalk through soft dappled sunlight at an easy everyday pace, not looking at the camera.
+[00:30.5–00:36.5] Hard cut. Calm 6-second continuous medium shot at a sunlit window seat in a warm neighborhood cafe. Wearing @Image 4, she sits by the bright window with a plain glass cup on the wooden table, looking gently out the window, shifting her posture slightly, and resting her hand naturally near the glass in unhurried real-time pacing.
+[00:36.5–00:40.5] Hard cut. Wide outdoor shot on a warm late-afternoon Japanese sidewalk with golden sunlight filtering through trees. Wearing @Image 4, she walks forward at a light, unhurried pace past quiet neighborhood storefronts.
+[00:40.5–00:45.0] Hard cut. Medium shot outdoors in soft golden afternoon light. Wearing @Image 4, she pauses lightly beside a sunlit street corner and lets out a brief, natural, understated smile while looking slightly off-camera, unposed and warm.</pre>
+    <div class="end-bar">
+      <span>ここまで全文（隠れ文字なし）</span>
+      <div class="btn-row">
+        <span id="p45-btm" class="copied">コピーしました</span>
+        <button class="btn btn-sub" onclick="copyText('prompt-en','p45-btm')">下からコピー</button>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;">
+      <div class="prompt-header"><strong style="font-size:13px;color:var(--muted);">日本語訳（内容確認・アレンジ用）</strong></div>
+      <pre class="prompt-box">[STYLE LOCK]
+14の明確なハードカットで構成された45秒・縦9:16の日本の日常ライフスタイルVlogモンタージュ。フェード、ディゾルブ、ウィップパン、画面内テキストや字幕は一切入れない。
+被写体ロック：全14カット・45秒間を通して @Image 1 を日本人女性の顔立ちの固定のみに使い、顔を一貫して認識できる状態に保つ。衣装はフェーズごとに @Image 2（暗めの長袖部屋着）、@Image 3（明るいカーディガン室内着）、@Image 4（きれいめ外出着）へ綺麗に切り替える。
+映像・カメラロック：自然な環境光、控えめな実写粒子、自然な肌質、美肌フィルターなしのリアルなiPhone 30fps映像。各カット内ではカメラを三脚固定のように完全に静止させ、動きはシーン内でのみ生じる。ポーズを作らない実時間1倍速の自然なペースで、カメラ目線は一切せず、大げさな演技もしない。
+音声：セリフなし、ナレーションなし、BGMなし。各場面に合った自然な環境音のみ（柔らかなカフェの空気音、静かな室内の部屋音、軽いタイピング音、屋外の穏やかな風と足音）。
+
+[00:00–00:02.5] ハードカット。温かな陽光が入る日本の街角カフェのミディアムショット。@Image 4 を着用し、閉じた銀色PCと無地グラスが置かれた小さな木製テーブルに1人で座り、普段通りの実時間ペースで何気なく手元へ視線を落としている。
+[00:02.5–00:05.5] ハードカット。同じ明るいカフェを少し引いて撮ったワイドショット。@Image 4 を着用し、横の窓から柔らかな午後の光が差す中、ポーズを作らず軽く姿勢を変えて窓のほうへ目を向ける。
+
+[00:05.5–00:09.0] ハードカット。淡いカーテンを閉めた薄暗く曇天色の日本のマンション一室のワイドショット。@Image 2 を着用し、低めのソファ端にやや重めの日常姿勢で1人座り、大げさな芝居はせず静かに床のほうを見ている。
+[00:09.0–00:12.5] ハードカット。同じ薄暗い室内の小さなテーブルでのミディアムクローズ横顔。@Image 2 を着用し、無地の陶器マグカップを両手で持ち、落ち着いた伏し目で過ごしている。
+[00:12.5–00:15.5] ハードカット。薄暗い部屋の閉じたカーテン横に立つミディアムショット。@Image 2 を着用し、やや斜め横向きで袖を軽く整える静かな日常のひと幕。
+
+[00:15.5–00:18.5] ハードカット。白いレースカーテン越しに温かな朝の自然光が入る明るい日本のマンションのミディアムワイドショット。@Image 3 を着用し、明るい木製デスクに座って無地の銀色PCを開き、朝の支度に入る。
+[00:18.5–00:21.0] ハードカット。同じ明るい朝のデスクでのミディアムショット。@Image 3 を着用し、PC作業から自然に一息ついて無地のマットな陶器マグカップで一口飲み、カメラから少し外した視線で力を抜いている。
+[00:21.0–00:22.8] ハードカット。木製デスクの上で銀色PCのキーボードを滑らかに打つ手元の斜めクローズアップ（画面に読める文字は映さない）。@Image 3 の袖が見える。
+[00:22.8–00:24.6] ハードカット。明るいデスクでのミディアム横顔ショット。@Image 3 を着用し、PC横の無地ノートにシンプルなペンでさっと一行書き留める、集中した自然な横顔。
+[00:24.6–00:26.5] ハードカット。明るい朝の自宅デスク全体のワイドショット。@Image 3 を着用し、椅子の背もたれに軽く体を預け、自然な日常のゆとりを見せる。
+
+[00:26.5–00:30.5] ハードカット。木漏れ日が差す静かな日本の並木道のワイド屋外ショット。@Image 4 を着用し、カメラを見ずに普段通りの軽やかなペースで歩道を前方へ歩いている。
+[00:30.5–00:36.5] ハードカット。温かな街角カフェの陽の当たる窓際席での落ち着いた6秒間の連続ミディアムショット。@Image 4 を着用し、木製テーブルに無地グラスを置いて明るい窓辺に座り、穏やかに外を眺め、少し姿勢を変え、急がない実時間ペースでグラスの近くに自然な手つきで手を添える。
+[00:36.5–00:40.5] ハードカット。夕方の柔らかな金色の光が木々から差し込む日本の歩道のワイド屋外ショット。@Image 4 を着用し、静かな街角の店先を抜けながらゆったり前方へ歩く。
+[00:40.5–00:45.0] ハードカット。柔らかな午後の光が差す屋外のミディアムショット。@Image 4 を着用し、陽の当たる街角で軽く立ち止まり、カメラからわずかに視線を外したまま、控えめで自然で温かな微笑みを見せる。</pre>
+    </div>
+  </div>
+
+  <h2>5. 生成後のチェックポイント（完成度を上げる5項目）</h2>
+  <div class="card">
+    <ul class="checklist">
+      <li><strong>衣装3着の切替精度</strong>：00:05.5で衣装A（<code>@Image 2</code>）、00:15.5で衣装B（<code>@Image 3</code>）、00:26.5で衣装C（<code>@Image 4</code>）へ綺麗に切り替わり、色が混ざらないか。</li>
+      <li><strong>45秒通しの顔一貫性</strong>：前半（カフェ・暗い部屋）と後半（屋外・6秒長回し）で同じ人物に見えるか。</li>
+      <li><strong>緩急リズムの再現</strong>：00:21〜00:26.5の1.8秒×3拍子と、00:30.5〜00:36.5の6秒長回しのメリハリが出ているか。</li>
+      <li><strong>ミュート視聴でのBefore／After対比</strong>：音とテロップなしで見ただけで「過去の停滞 → 朝の転換 → 午後の解放」が伝わるか。</li>
+      <li><strong>自然さと破綻の有無</strong>：カメラ目線・逆歩・画面内の謎文字・不自然な笑顔が出ていないか。</li>
+    </ul>
+  </div>
+
+  <footer>セミナー配布用テンプレート（商用・社内案件の固有情報を除いた汎用構成）</footer>
+</div>
+
+<script>
+function copyText(id, badgeId) {
+  const txt = document.getElementById(id).textContent;
+  const done = () => {
+    const b = document.getElementById(badgeId);
+    b.style.display = 'inline';
+    setTimeout(() => { b.style.display = 'none'; }, 1800);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  } else {
+    fallbackCopy(txt, done);
+  }
+}
+function fallbackCopy(txt, done) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-9999px';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, txt.length);
+  try {
+    document.execCommand('copy');
+    done();
+  } catch (e) {
+    alert('自動コピーに失敗しました。枠内を手動で選択してコピーしてください。');
+  } finally {
+    document.body.removeChild(ta);
+  }
+}
+</script>
+</body>
+</html>
